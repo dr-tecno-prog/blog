@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLOOKUP ولا XLOOKUP ولا INDEX مع MATCH؟ الفرق في سطر | تِك تكنولوجي</title>
+<meta name="description" content="مقارنة عملية بين VLOOKUP وXLOOKUP وINDEX مع MATCH في الإكسل: إمتى تستخدم كل واحدة، وإيه اللي بيتكسر لما الشيت يتغير، وإزاي تختار في نص دقيقة.">
+<link rel="canonical" href="https://dr-tecno-prog.github.io/blog/posts/vlookup-vs-xlookup.html">
+<meta name="theme-color" content="#07131f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="تِك تكنولوجي">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="VLOOKUP ولا XLOOKUP ولا INDEX مع MATCH؟ الفرق في سطر">
+<meta property="og:description" content="التلاتة بيعملوا نفس الشغل تقريبًا. الفرق في إيه اللي بيحصل في الشيت بعد كده.">
+<meta property="og:url" content="https://dr-tecno-prog.github.io/blog/posts/vlookup-vs-xlookup.html">
+<meta property="og:image" content="https://dr-tecno-prog.github.io/blog/assets/og-vlookup.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مقارنة بين VLOOKUP وXLOOKUP وINDEX مع MATCH">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:author" content="خالد شعبان">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VLOOKUP ولا XLOOKUP ولا INDEX مع MATCH؟ الفرق في سطر">
+<meta name="twitter:description" content="إمتى تستخدم كل دالة، وإيه اللي بيتكسر لما الشيت يتغير.">
+<meta name="twitter:image" content="https://dr-tecno-prog.github.io/blog/assets/og-vlookup.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307131f'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23d8b46a' font-family='serif'%3E%D8%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">ت</span>
+      <span>تِك تكنولوجي</span>
+    </a>
+    <nav class="site-nav" aria-label="تنقل رئيسي">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../index.html#articles">المقالات</a>
+      <a href="office-2016-alternatives.html">بدائل أوفيس ٢٠١٦</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="crumbs"><a href="../index.html">الرئيسية</a> / أكسل</p>
+
+  <article class="article">
+    <h1>VLOOKUP ولا XLOOKUP ولا INDEX مع MATCH؟ الفرق في سطر</h1>
+    <p class="post-meta"><time datetime="2026-12-11">١١ ديسمبر ٢٠٢٦</time> · ٧ دقايق قراءة · م. خالد شعبان</p>
+
+    <p class="lead">سؤال بيتكرر في الكومنتات أكتر من أي سؤال تاني: «أنا متعوّد على VLOOKUP، أسيبه وأتعلم XLOOKUP؟» و«INDEX مع MATCH ده إيه حكايته؟». التلاتة بيعملوا نفس الشغل تقريبًا. الفرق الحقيقي بينهم في حاجتين: شكل الصيغة، وإيه اللي بيحصل في الشيت بعد كده.</p>
+
+    <div class="note">
+      <p><strong>الخلاصة في سطر:</strong> VLOOKUP بتدور على القيمة في أول عمود، وانت بتقولها النتيجة في عمود رقم كام. INDEX مع MATCH بتقول للبرنامج: دوّر على القيمة دي في العمود ده، وهات اللي قصادها من العمود ده. XLOOKUP هي نفس فكرة INDEX مع MATCH، بس في دالة واحدة جاهزة، وبترجع نطاق كامل، وبتقولك «مش موجود» بدل ما ترمي لك #N/A.</p>
+    </div>
+
+    <h2>VLOOKUP: أسهل واحدة، وأكتر واحدة بتتكسر</h2>
+    <p>الصيغة الأساسية:</p>
+    <pre class="code"><code>=VLOOKUP(G2, A2:D100, 4, FALSE)</code></pre>
+    <p>مثال حقيقي: عندك جدول منتجات، العمود A فيه كود المنتج والعمود D فيه السعر. عايز سعر المنتج اللي كوده في الخلية G2. الرقم <code>4</code> معناه «العمود الرابع في الجدول اللي أنا اخترته»، و<code>FALSE</code> معناه مطابقة تامة مش تقريبية.</p>
+    <div class="note">
+      <p>لو الإكسل عندك بيستخدم الفاصلة المنقوطة بدل الفاصلة (بيحصل حسب إعدادات اللغة)، اكتب نفس الصيغة بالفاصلة المنقوطة مكان الفاصلة، والنتيجة واحدة.</p>
+    </div>
+    <p>المشاكل بتظهر بعد أول شهر استخدام، مش أول يوم:</p>
+    <ol>
+      <li><strong>رقم العمود يدوي:</strong> حد يضيف عمود في نص الجدول، كل الأرقام بتتزح، والصيغة ترجع بيانات غلط من غير أي تحذير. دي أسرع طريقة تخلي تقرير كامل يبقى غلط بصمت.</li>
+      <li><strong>البحث لازم في أول عمود:</strong> مينفعش ترجع قيمة من عمود على شمال عمود البحث. ده أكتر سبب بيخلي الناس تسيب الدالة وتتعلم INDEX مع MATCH.</li>
+      <li><strong>TRUE و FALSE:</strong> لو نسيت <code>FALSE</code>، الإكسل بيعمل بحث تقريبي ويرجع أقرب قيمة، وده اللي بيخلي ناس كتير تفتكر إن الدالة «باظت».</li>
+      <li><strong>بترجع خلية واحدة:</strong> مفيش طريقة ترجع صف كامل أو أكتر من عمود في نفس الصيغة من غير حيل.</li>
+    </ol>
+
+    <h2>INDEX مع MATCH: نفس النتيجة بأمان أكتر</h2>
+    <p>الفكرة إنك بتقسم الشغل على خطوتين: <code>MATCH</code> بتجيب مكان القيمة (رقم الصف)، و<code>INDEX</code> بتاخد الرقم ده وتجيب بيه القيمة من عمود تاني.</p>
+    <pre class="code"><code>=MATCH(G2, A2:A100, 0)
+=INDEX(D2:D100, MATCH(G2, A2:A100, 0))</code></pre>
+    <p>الصفر في <code>MATCH</code> معناه مطابقة تامة، وهو اللي هتستخدمه في ٩٩٪ من الحالات.</p>
+    <p>ليه أحسن في الشغل اليومي؟</p>
+    <ul>
+      <li>العمود بيتحدد بالاسم (<code>D2:D100</code>) مش برقم، فلو حد أضاف عمود الشيت ما بيتكسرش.</li>
+      <li>تقدر ترجع القيمة من أي عمود، يمين أو شمال عمود البحث.</li>
+      <li>الصيغة بتفضل مفهومة بعد سنة، لأن كل نطاق مكتوب باسمه.</li>
+    </ul>
+    <p>عيبها الوحيد إنها أطول شوية في الكتابة. ده كل حاجة.</p>
+
+    <h2>XLOOKUP: نفس الفكرة، بس جاهزة</h2>
+    <p>لو بتستخدم مايكروسوفت ٣٦٥ أو أوفيس ٢٠٢١ أو أحدث، الدالة دي بتعمل شغل INDEX مع MATCH في سطر واحد:</p>
+    <pre class="code"><code>=XLOOKUP(G2, A2:A100, D2:D100, "الكود مش موجود")</code></pre>
+    <p>الترتيب: قيمة البحث، نطاق البحث، نطاق النتيجة، والقيمة اللي تظهر لو مفيش نتيجة.</p>
+    <p>اللي بتعمله زيادة عن التانيتين:</p>
+    <ul>
+      <li>بتدور في أي اتجاه، مفيش رقم عمود أصلاً.</li>
+      <li>القيمة الافتراضية مدمجة في الدالة، مش محتاج IFERROR حواليها.</li>
+      <li>تقدر ترجع نطاق كامل (أكتر من عمود) من صيغة واحدة.</li>
+      <li>فيها خيارات بحث: من أول الشيت ولا من آخره، بحث ثنائي في الجداول الكبيرة، ومطابقة جزئية بالـ wildcard.</li>
+    </ul>
+    <div class="warn">
+      <p><strong>التحفظ المهم:</strong> XLOOKUP مش موجودة في أوفيس ٢٠١٦ ولا ٢٠١٩. لو الملف بيتبعت لناس على إصدار قديم، الصيغة هتظهر <code>#NAME?</code> عندهم. الملفات اللي بتتبادل بين إصدارات مختلفة، INDEX مع MATCH أأمن فيها.</p>
+    </div>
+
+    <h2>المقارنة في جدول</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>المعيار</th><th>VLOOKUP</th><th>INDEX مع MATCH</th><th>XLOOKUP</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>اتجاه البحث</td><td>يمين عمود البحث بس</td><td>أي اتجاه</td><td>أي اتجاه</td></tr>
+          <tr><td>رقم عمود يدوي</td><td>آه</td><td>لأ</td><td>لأ</td></tr>
+          <tr><td>بتتكسر لو أضفت عمود</td><td>آه</td><td>لأ</td><td>لأ</td></tr>
+          <tr><td>قيمة افتراضية لو مش موجود</td><td>لأ، محتاج IFERROR</td><td>لأ، محتاج IFERROR</td><td>آه، مدمجة</td></tr>
+          <tr><td>ترجع أكتر من عمود</td><td>لأ</td><td>لأ</td><td>آه</td></tr>
+          <tr><td>موجودة في أوفيس ٢٠١٦</td><td>آه</td><td>آه</td><td>لأ</td></tr>
+          <tr><td>السرعة في جداول كبيرة</td><td>أبطأ</td><td>سريعة</td><td>سريعة</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>طيب أختار إيه؟</h2>
+    <ul>
+      <li><strong>أوفيس ٢٠١٦ أو ٢٠١٩، أو الملف بيروح لناس كتير:</strong> INDEX مع MATCH.</li>
+      <li><strong>٣٦٥ أو ٢٠٢١ وبتشتغل لوحدك أو مع فريق على نفس الإصدار:</strong> XLOOKUP.</li>
+      <li><strong>VLOOKUP:</strong> للشغل السريع في شيت مؤقت، أو أول درس لحد مبتدئ. مش غلط، بس متبنيش عليها تقرير بيتعمل كل أسبوع.</li>
+    </ul>
+
+    <h2>٣ أخطاء بتخلي الدالة ترجع #N/A وهي شغالة صح</h2>
+    <ol>
+      <li><strong>مسافات زيادة:</strong> القيمة في الجدول فيها مسافة في الآخر. نظّف العمودين بـ <code>TRIM()</code> قبل البحث.</li>
+      <li><strong>رقم مخزّن كنص:</strong> الكود 1001 رقم في جدول، ونص "1001" في الخلية التانية. الإكسل بيعتبرهم قيمتين مختلفتين. الحل تحويل النوع بـ <code>VALUE()</code> أو توحيد تنسيق العمود.</li>
+      <li><strong>خلايا مدمجة أو عمود بحث فيه فراغات:</strong> البحث بيلاقي أول فراغ ويرجع #N/A، أو أسوأ، يرجع قيمة غلط.</li>
+    </ol>
+
+    <h2>الملف والفيديو</h2>
+    <p>الملف اللي في الفيديو تقدر تفتحه من هنا: <a href="https://docs.google.com/spreadsheets/d/1cc-xFyzJQj801BK9ntkvRNLc6VwZLpz/edit" target="_blank" rel="noopener">ملف الإكسل المجاني</a>. ولو عايز تشوف التطبيق عملي في دقيقة، شوف <a href="https://www.facebook.com/reel/2030833804541460/" target="_blank" rel="noopener">الريل على فيسبوك</a>.</p>
+    <p>جرب بنفسك: غيّر مكان عمود في الملف وشوف VLOOKUP بتعمل إيه، وبعدها كرر نفس الحاجة بـ INDEX مع MATCH.</p>
+
+    <div class="cta">
+      <h2>اشترك واكتب رأيك</h2>
+      <p>لو المقال ده وفّر عليك وقت، اشترك في قناة <strong>تِك تكنولوجي</strong> على يوتيوب.</p>
+      <p>واكتب في الكومنت: بتستخدم أنهي واحدة في شغلك؟ ولو عندك ملف إكسل واقف بيه حاجة، ابعته وأنا أعملك عليه فيديو.</p>
+    </div>
+
+    <p class="sign">م. خالد شعبان | Tech Technology</p>
+
+    <ul class="next">
+      <li><a href="office-2016-alternatives.html">٣ بدائل في أوفيس ٢٠١٦ بتعمل شغل أوفيس الجديد<span>لو لسه على ٢٠١٦: بدائل XLOOKUP و UNIQUE و FILTER</span></a></li>
+      <li><a href="github-countdown-page.html">اعمل صفحة عدّاد بنفسك على جيت هب من غير ما تدفع<span>من حساب جيت هب لصفحة شغالة على لينك مجاني</span></a></li>
+    </ul>
+
+    <!-- ============================================================
+         مكان بلوك الأفلييت — متوقف دلوقتي (مخفي)
+         لما يبقى فيه حساب أمازون أو نون فعلي، شيل التعليق من البلوك اللي تحت،
+         وغيّر اللينك والاسم بس. ممنوع تحط لينك أفلييت غير حقيقي.
+         البلوك ده مخفي بالـ CSS كمان (.affiliate-slot) لحد ما تشيل الخاصية دي.
+
+    <section class="affiliate-slot" aria-label="عروض">
+      <h2>لو بتدور على كتاب يشرح الإكسل</h2>
+      <p>مختارات عملية للمبتدئين والمتوسطين.</p>
+      <a href="ضع-لينك-الأفلييت-هنا" rel="sponsored nofollow noopener" target="_blank">شوف العرض على أمازون</a>
+    </section>
+         ============================================================ -->
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>تِك تكنولوجي</strong> — مدونة م. خالد شعبان.</p>
+    <p><a href="../index.html">كل المقالات</a></p>
+  </div>
+</footer>
+</body>
+</html>
