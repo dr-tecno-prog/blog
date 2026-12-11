@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٣ بدائل في أوفيس ٢٠١٦ بتعمل شغل أوفيس الجديد | تِك تكنولوجي</title>
+<meta name="description" content="مش محتاج تشترك في ٣٦٥: INDEX مع MATCH بدل XLOOKUP، تصفية متقدمة وإزالة التكرار بدل UNIQUE، وفلتر ونسخ بدل FILTER. خطوات عملية على أوفيس ٢٠١٦.">
+<link rel="canonical" href="https://dr-tecno-prog.github.io/blog/posts/office-2016-alternatives.html">
+<meta name="theme-color" content="#07131f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="تِك تكنولوجي">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="٣ بدائل في أوفيس ٢٠١٦ بتعمل شغل أوفيس الجديد">
+<meta property="og:description" content="بدائل عملية لـ XLOOKUP و UNIQUE و FILTER على أوفيس ٢٠١٦، بخطوات ودوال جاهزة.">
+<meta property="og:url" content="https://dr-tecno-prog.github.io/blog/posts/office-2016-alternatives.html">
+<meta property="og:image" content="https://dr-tecno-prog.github.io/blog/assets/og-office.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="٣ بدائل في أوفيس ٢٠١٦ بتعمل شغل أوفيس الجديد">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:author" content="خالد شعبان">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="٣ بدائل في أوفيس ٢٠١٦ بتعمل شغل أوفيس الجديد">
+<meta name="twitter:description" content="بدائل عملية لـ XLOOKUP و UNIQUE و FILTER على أوفيس ٢٠١٦.">
+<meta name="twitter:image" content="https://dr-tecno-prog.github.io/blog/assets/og-office.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307131f'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23d8b46a' font-family='serif'%3E%D8%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">ت</span>
+      <span>تِك تكنولوجي</span>
+    </a>
+    <nav class="site-nav" aria-label="تنقل رئيسي">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../index.html#articles">المقالات</a>
+      <a href="vlookup-vs-xlookup.html">VLOOKUP ولا XLOOKUP</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="crumbs"><a href="../index.html">الرئيسية</a> / أكسل</p>
+
+  <article class="article">
+    <h1>٣ بدائل في أوفيس ٢٠١٦ بتعمل شغل أوفيس الجديد</h1>
+    <p class="post-meta"><time datetime="2026-12-11">١١ ديسمبر ٢٠٢٦</time> · ٦ دقايق قراءة · م. خالد شعبان</p>
+
+    <p class="lead">أوفيس ٢٠١٦ لسه شغال في مكاتب كتير وبيأدي الغرض. المشكلة إن أغلب الشروحات على يوتيوب بتتكلم عن XLOOKUP و UNIQUE و FILTER، وانت بتفتح الإكسل تلاقي الدالة مش موجودة أصلاً. الحل مش إنك تشترك في ٣٦٥، الحل إنك تعمل نفس الشغل بالأدوات اللي عندك. التلات بدائل دي بتغطي أغلب الحالات.</p>
+
+    <h2>١) INDEX مع MATCH بدل XLOOKUP</h2>
+    <p>الفرق إن XLOOKUP دالة واحدة، وانت هتكتب اتنين. النتيجة واحدة، وأحيانًا أوضح.</p>
+    <p>عندك جدول موظفين: العمود A كود الموظف، B الاسم، C القسم، D الراتب. عايز اسم الموظف من الكود اللي في الخلية F2:</p>
+    <pre class="code"><code>=INDEX($B$2:$B$200, MATCH($F2, $A$2:$A$200, 0))</code></pre>
+    <p>لو عايز تجيب القسم كمان، انسخ نفس الصيغة وغيّر نطاق النتيجة لـ <code>$C$2:$C$200</code>. ولما تشد الصيغة على أكتر من صف، خلي مراجع الأعمدة ثابتة بـ <code>$</code>.</p>
+    <p>ولو عايز تتخلص من <code>#N/A</code> بدل ما تقراها في التقرير:</p>
+    <pre class="code"><code>=IFERROR(INDEX($B$2:$B$200, MATCH($F2, $A$2:$A$200, 0)), "مش موجود")</code></pre>
+    <h3>حالات خاصة كانت XLOOKUP بتحلها</h3>
+    <ul>
+      <li><strong>آخر تطابق بدل أول تطابق:</strong> استخدم <code>LOOKUP</code> القديمة بالحيلة دي:
+        <pre class="code"><code>=LOOKUP(2, 1/($A$2:$A$200=$F2), $B$2:$B$200)</code></pre>
+      </li>
+      <li><strong>بحث تقريبي (نطاقات درجات أو شرائح):</strong> استخدم <code>MATCH</code> بالمعامل <code>1</code> بدل <code>0</code>، بشرط إن عمود البحث مرتب تصاعديًا:
+        <pre class="code"><code>=INDEX($C$2:$C$50, MATCH($F2, $A$2:$A$50, 1))</code></pre>
+      </li>
+    </ul>
+
+    <h2>٢) التصفية المتقدمة وإزالة التكرار بدل UNIQUE</h2>
+    <p><code>UNIQUE</code> بترجع لستة بدون تكرار وبتتحدث لوحدها لما البيانات تتغير. في ٢٠١٦ عندك تلات طرق، من الأسرع للأدق:</p>
+    <h3>أ) إزالة التكرارات — مرة واحدة</h3>
+    <p>انسخ العمود في مكان فاضي، حدد النسخة، وبعدين <strong>Data ← Remove Duplicates ← OK</strong>. النتيجة لستة نظيفة، بس ثابتة: أي إضافة جديدة مش هتظهر فيها لوحدها.</p>
+    <h3>ب) التصفية المتقدمة — بأمر كل مرة</h3>
+    <p><strong>Data ← Advanced</strong>، اختار <em>Copy to another location</em>، حدد نطاق البيانات، وحدد خلية فاضية في <em>Copy to</em>، وفعّل <strong>Unique records only</strong>. كل ما البيانات تتغير، دوس نفس الأمر تاني.</p>
+    <h3>ج) عمود مساعد بـ COUNTIF — أقرب حاجة لسلوك UNIQUE</h3>
+    <p>حط عمود جانب الجدول واكتب فيه:</p>
+    <pre class="code"><code>=IF(COUNTIF($A$2:A2, A2)=1, A2, "")</code></pre>
+    <p>الصيغة دي بتسيب أول ظهور لكل قيمة وبتحط فراغ في كل تكرار بعد كده. اسحبها لآخر الجدول، وبعدها فلتر الفراغات واشيلها. الميزة إنها بتتحدث لوحدها لما تضيف صفوف جديدة، والعيب إنها بتضيف عمود للجدول.</p>
+
+    <h2>٣) فلتر ونسخ بدل FILTER</h2>
+    <p><code>FILTER</code> بترجع الصفوف اللي تحقق شرط وبتتحدث لوحدها. في ٢٠١٦ أقرب حاجة:</p>
+    <h3>أ) AutoFilter ثم نسخ الخلايا المرئية بس</h3>
+    <ol>
+      <li>فعّل الفلتر على رأس الجدول: <strong>Data ← Filter</strong>.</li>
+      <li>اختار القيمة اللي عايزها من القايمة.</li>
+      <li>حدد النتايج الظاهرة، واضغط <code>Alt + ;</code> في ويندوز (في ماك: <code>Cmd + Shift + Z</code> مش هي، استخدم <strong>Edit ← Go To Special ← Visible cells only</strong>).</li>
+      <li><code>Ctrl + C</code> والصق في شيت تاني.</li>
+    </ol>
+    <p>الخطوة رقم ٣ هي المهمة: من غيرها هتنسخ الصفوف المخفية كمان وتطلع بنتيجة غلط.</p>
+    <h3>ب) التصفية المتقدمة بالمعايير</h3>
+    <p>اعمل نطاق صغير فوق البيانات فيه اسم العمود والقيمة المطلوبة (مثلاً <em>المدينة</em> / <em>القاهرة</em>)، وبعدين <strong>Data ← Advanced ← Copy to another location</strong>، وحدد <em>List range</em> و<em>Criteria range</em> و<em>Copy to</em>. الميزة إنك تقدر تحفظ المعايير في نطاق وتغيّرها في ثانية، والعيب إن النتيجة ثابتة محتاجة تحديث.</p>
+    <h3>ج) عمود مساعد بشرط</h3>
+    <pre class="code"><code>=AND($C2="القاهرة", $D2&gt;5000)</code></pre>
+    <p>بعد كده فلتر العمود على <code>TRUE</code>. بسيطة وسريعة، ومناسبة لو الشرط بيتغير كل مرة.</p>
+
+    <div class="note">
+      <p><strong>الفرق الجوهري:</strong> الدوال الجديدة حيّة، يعني النتيجة بتتحدث لوحدها. البدائل دي أغلبها لحظية، فلو التقرير بيتعمل كل أسبوع، حوّل الخطوات لروتين ثابت أو سجّل ماكرو بسيط، وإلا هتعيد الشغل بأيدك كل مرة.</p>
+    </div>
+
+    <h2>المقارنة في جدول</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>الدالة في أوفيس الجديد</th><th>البديل في ٢٠١٦</th><th>حي ولا ثابت</th><th>ملاحظة</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>XLOOKUP</td><td>INDEX مع MATCH</td><td>حي</td><td>بيشتغل على أي إصدار</td></tr>
+          <tr><td>UNIQUE</td><td>Remove Duplicates أو Advanced Filter</td><td>ثابت أو بأمر</td><td>عمود COUNTIF أقرب للحياة</td></tr>
+          <tr><td>FILTER</td><td>AutoFilter ونسخ المرئي فقط</td><td>ثابت</td><td>Advanced Filter للتقارير المتكررة</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>نصيحتين بيوفرا وقت أكتر من الدوال نفسها</h2>
+    <ul>
+      <li><strong>حوّل بياناتك لجدول:</strong> حدد البيانات واضغط <code>Ctrl + T</code>. الجدول بيكبر لوحده مع الصفوف الجديدة، والفلتر والصيغ بيتورّثوا تلقائيًا.</li>
+      <li><strong>سمّي النطاقات:</strong> من <em>Formulas ← Name Manager</em>، بدل ما تكتب <code>$A$2:$A$200</code> كل مرة، اكتب <code>الأكواد</code> وخلي الصيغة تقرا زي الجملة.</li>
+    </ul>
+
+    <div class="cta">
+      <h2>اشترك واكتب رأيك</h2>
+      <p>لو لسه على أوفيس ٢٠١٦ وعايز شرح لأي دالة جديدة، اكتب اسمها في الكومنت واشترك في قناة <strong>تِك تكنولوجي</strong> على يوتيوب، وأنا أغطيها بالبديل العملي.</p>
+    </div>
+
+    <p class="sign">م. خالد شعبان | Tech Technology</p>
+
+    <ul class="next">
+      <li><a href="vlookup-vs-xlookup.html">VLOOKUP ولا XLOOKUP ولا INDEX مع MATCH؟ الفرق في سطر<span>مقارنة كاملة بين التلات دوال</span></a></li>
+      <li><a href="github-countdown-page.html">اعمل صفحة عدّاد بنفسك على جيت هب من غير ما تدفع<span>خطوات كاملة بلينك مجاني</span></a></li>
+    </ul>
+
+    <!-- ============================================================
+         مكان بلوك الأفلييت — متوقف دلوقتي (مخفي)
+         لما يبقى فيه حساب أمازون أو نون فعلي، شيل التعليق من البلوك اللي تحت،
+         وغيّر اللينك والاسم بس. ممنوع تحط لينك أفلييت غير حقيقي.
+         البلوك ده مخفي بالـ CSS كمان (.affiliate-slot) لحد ما تشيل الخاصية دي.
+
+    <section class="affiliate-slot" aria-label="عروض">
+      <h2>كتاب يشرح دوال الإكسل</h2>
+      <p>مختارات للمبتدئين على أوفيس ٢٠١٦.</p>
+      <a href="ضع-لينك-الأفلييت-هنا" rel="sponsored nofollow noopener" target="_blank">شوف العرض على أمازون</a>
+    </section>
+         ============================================================ -->
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>تِك تكنولوجي</strong> — مدونة م. خالد شعبان.</p>
+    <p><a href="../index.html">كل المقالات</a></p>
+  </div>
+</footer>
+</body>
+</html>
