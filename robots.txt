@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dr-tecno-prog.github.io/blog/sitemap.xml
